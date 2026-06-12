@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Алинур Мухамеджанов — IT-поддержка | Портфолио</title>
+    <style>
+        :root {
+            --bg: #0a0a0a;
+            --surface: #141414;
+            --border: #2a2a2a;
+            --text: #e0e0e0;
+            --text-secondary: #999;
+            --accent: #4da6ff;
+            --accent-dim: #3a7acc;
+            --radius: 12px;
+            --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        /* Плавное появление */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Частицы на фоне */
+        #particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.3;
+        }
+        .particle {
+            position: absolute;
+            background: var(--accent);
+            border-radius: 50%;
+            animation: floatUp linear infinite;
+            opacity: 0;
+        }
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) scale(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.6;
+            }
+            90% {
+                opacity: 0.1;
+            }
+            100% {
+                transform: translateY(-10vh) scale(1);
+                opacity: 0;
+            }
+        }
+
+        .container {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 0 24px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Хедер */
+        .header {
+            padding: 80px 0 40px;
+            text-align: center;
+        }
+        .avatar-placeholder {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent-dim), var(--accent));
+            margin: 0 auto 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            font-weight: 700;
+            color: #fff;
+            user-select: none;
+            border: 3px solid var(--border);
+            transition: transform var(--transition), box-shadow var(--transition);
+            cursor: default;
+        }
+        .avatar-placeholder:hover {
+            transform: scale(1.08);
+            box-shadow: 0 0 40px rgba(77, 166, 255, 0.25);
+        }
+        .header h1 {
+            font-size: clamp(28px, 5vw, 40px);
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            margin-bottom: 6px;
+        }
+        .header .subtitle {
+            color: var(--text-secondary);
+            font-size: 16px;
+            font-weight: 400;
+        }
+        .header .location {
+            color: var(--text-secondary);
+            font-size: 14px;
+            margin-top: 2px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+        .header .location svg {
+            width: 14px;
+            height: 14px;
+            stroke: var(--text-secondary);
+        }
+
+        /* Карточки */
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 28px 30px;
+            margin-bottom: 16px;
+            transition: border-color var(--transition), box-shadow var(--transition);
+        }
+        .card:hover {
+            border-color: #3a3a3a;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
+        }
+        .card h2 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            letter-spacing: -0.3px;
+        }
+        .card h2 .icon-circle {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            background: rgba(77, 166, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .card h2 .icon-circle svg {
+            width: 16px;
+            height: 16px;
+            stroke: var(--accent);
+            fill: none;
+        }
+        .card p {
+            color: var(--text-secondary);
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        /* Навыки */
+        .skills-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 4px;
+        }
+        .skill-tag {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 8px 16px;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text);
+            transition: all var(--transition);
+            cursor: default;
+            user-select: none;
+        }
+        .skill-tag:hover {
+            background: rgba(77, 166, 255, 0.1);
+            border-color: var(--accent-dim);
+            color: #fff;
+            transform: translateY(-1px);
+        }
+
+        /* Событие */
+        .event-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(77, 166, 255, 0.08);
+            border: 1px solid rgba(77, 166, 255, 0.25);
+            border-radius: 20px;
+            padding: 8px 16px;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--accent);
+            margin-top: 4px;
+        }
+        .event-badge .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--accent);
+            animation: pulse-dot 2s infinite;
+        }
+        @keyframes pulse-dot {
+            0%,
+            100% {
+                box-shadow: 0 0 0 0 rgba(77, 166, 255, 0.6);
+            }
+            50% {
+                box-shadow: 0 0 0 10px rgba(77, 166, 255, 0);
+            }
+        }
+
+        /* Контакты */
+        .contact-links {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 4px;
+        }
+        .contact-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            text-decoration: none;
+            color: var(--text);
+            font-size: 14px;
+            transition: all var(--transition);
+        }
+        .contact-link:hover {
+            background: rgba(77, 166, 255, 0.06);
+            border-color: var(--accent-dim);
+            transform: translateX(4px);
+        }
+        .contact-link svg {
+            width: 18px;
+            height: 18px;
+            stroke: var(--accent);
+            flex-shrink: 0;
+        }
+        .contact-link .label {
+            color: var(--text-secondary);
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .contact-link .value {
+            font-weight: 500;
+        }
+
+        /* Футер */
+        .footer {
+            text-align: center;
+            padding: 40px 0;
+            color: #555;
+            font-size: 12px;
+            letter-spacing: 0.3px;
+        }
+        .footer span {
+            color: var(--accent);
+        }
+
+        /* Тайпврайтер */
+        .typewriter {
+            border-right: 2px solid var(--accent);
+            animation: blink 0.8s step-end infinite;
+            display: inline;
+        }
+        @keyframes blink {
+            50% {
+                border-color: transparent;
+            }
+        }
+
+        /* Адаптив */
+        @media (max-width: 600px) {
+            .header {
+                padding: 50px 0 30px;
+            }
+            .card {
+                padding: 20px 18px;
+            }
+            .skills-grid {
+                gap: 8px;
+            }
+            .skill-tag {
+                padding: 6px 12px;
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Частицы -->
+    <div id="particles"></div>
+
+    <div class="container">
+        <!-- Хедер -->
+        <header class="header fade-in">
+            <div class="avatar-placeholder" id="avatar">А</div>
+            <h1>Алинур Мухамеджанов</h1>
+            <p class="subtitle">Специалист технической поддержки</p>
+            <p class="location">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/>
+                    <circle cx="12" cy="9" r="2.5"/>
+                </svg>
+                Бишкек, Кыргызстан
+            </p>
+        </header>
+
+        <!-- Обо мне -->
+        <section class="card fade-in">
+            <h2>
+                <span class="icon-circle">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="8" r="4"/>
+                        <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+                    </svg>
+                </span>
+                Обо мне
+            </h2>
+            <p>
+                Я студент Института инновационных профессий по направлению «Техническое обслуживание средств вычислительной техники и компьютерных сетей». 
+                Увлекаюсь IT с детства: начинал с разборки старых ПК, теперь уверенно диагностирую неисправности и настраиваю оборудование. 
+                Моя цель — стать надёжным специалистом техподдержки, который быстро решает проблемы пользователей. 
+                Быстро обучаюсь, внимателен к деталям и не боюсь сложных задач.
+            </p>
+        </section>
+
+        <!-- Образование -->
+        <section class="card fade-in">
+            <h2>
+                <span class="icon-circle">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M2 3h20v14H2z"/>
+                        <path d="M12 17v4M8 21h8"/>
+                    </svg>
+                </span>
+                Образование
+            </h2>
+            <p>
+                <strong>Институт инновационных профессий (ИИП)</strong><br>
+                <span style="color: var(--text-secondary);">Техническое обслуживание средств вычислительной техники и компьютерных сетей</span><br>
+                <span style="color: var(--accent); font-size: 13px;">Студент</span>
+            </p>
+        </section>
+
+        <!-- Навыки -->
+        <section class="card fade-in">
+            <h2>
+                <span class="icon-circle">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="2" y="2" width="20" height="8" rx="2"/>
+                        <rect x="2" y="14" width="20" height="8" rx="2"/>
+                        <circle cx="8" cy="6" r="1" fill="currentColor"/>
+                        <circle cx="8" cy="18" r="1" fill="currentColor"/>
+                    </svg>
+                </span>
+                Навыки
+            </h2>
+            <div class="skills-grid">
+                <span class="skill-tag">Сборка и разборка ПК</span>
+                <span class="skill-tag">Диагностика неисправностей</span>
+                <span class="skill-tag">Установка Windows/Linux</span>
+                <span class="skill-tag">Настройка драйверов</span>
+                <span class="skill-tag">Базовая настройка сетей</span>
+                <span class="skill-tag">Подключение периферии</span>
+                <span class="skill-tag">Чистка и термопаста</span>
+                <span class="skill-tag">Работа с BIOS/UEFI</span>
+                <span class="skill-tag">Командная строка</span>
+                <span class="skill-tag">Удалённая поддержка</span>
+                <span class="skill-tag">Работа с тикет-системами</span>
+                <span class="skill-tag">Клиентоориентированность</span>
+            </div>
+            <p style="margin-top: 12px; font-size: 13px; color: #777;">
+                * Активно расширяю стек — всё перечисленное осваиваю на практике
+            </p>
+        </section>
+
+        <!-- Хакатон -->
+        <section class="card fade-in">
+            <h2>
+                <span class="icon-circle">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                        <path d="M2 17l10 5 10-5"/>
+                        <path d="M2 12l10 5 10-5"/>
+                    </svg>
+                </span>
+                Достижения
+            </h2>
+            <p>Принимал участие в хакатоне в 2025 году — работал в команде над решением реальной IT-задачи.</p>
+            <div class="event-badge">
+                <span class="dot"></span>
+                Хакатон 2025
+            </div>
+        </section>
+
+        <!-- Контакты -->
+        <section class="card fade-in">
+            <h2>
+                <span class="icon-circle">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                        <polyline points="22,6 12,13 2,6"/>
+                    </svg>
+                </span>
+                Контакты
+            </h2>
+            <div class="contact-links">
+                <a href="mailto:agress258@gmail.com" class="contact-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="2" y="4" width="20" height="16" rx="2"/>
+                        <path d="M2 7l10 6 10-6"/>
+                    </svg>
+                    <div>
+                        <div class="label">Email</div>
+                        <div class="value">agress258@gmail.com</div>
+                    </div>
+                </a>
+                <a href="https://t.me/agress258" target="_blank" class="contact-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 2L11 13"/>
+                        <path d="M22 2L15 22l-4-9-9-4 20-11z"/>
+                    </svg>
+                    <div>
+                        <div class="label">Telegram</div>
+                        <div class="value">@agress258</div>
+                    </div>
+                </a>
+            </div>
+            <p style="margin-top: 16px; font-size: 13px; color: #777; text-align: center;" id="status-text">
+                Открыт к предложениям на позицию IT-поддержки
+            </p>
+        </section>
+
+        <!-- Футер -->
+        <footer class="footer">
+            <p>© 2025 <span>Алинур Мухамеджанов</span> — Всегда на связи</p>
+        </footer>
+    </div>
+
+    <script>
+        // === Частицы ===
+        const particlesContainer = document.getElementById('particles');
+        const particleCount = 35;
+
+        for (let i = 0; i < particleCount; i++) {
+            const particle = document.createElement('div');
+            particle.classList.add('particle');
+            const size = Math.random() * 3 + 1.5;
+            particle.style.width = size + 'px';
+            particle.style.height = size + 'px';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDuration = (Math.random() * 10 + 8) + 's';
+            particle.style.animationDelay = (Math.random() * 10) + 's';
+            particlesContainer.appendChild(particle);
+        }
+
+        // === Плавное появление секций ===
+        const fadeElements = document.querySelectorAll('.fade-in');
+
+        const observer = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.15 }
+        );
+
+        fadeElements.forEach((el, index) => {
+            el.style.transitionDelay = index * 0.08 + 's';
+            observer.observe(el);
+        });
+
+        // === Аватар — смена буквы при клике ===
+        const avatar = document.getElementById('avatar');
+        const letters = ['А', 'A', '💻', '🛠️'];
+        let letterIndex = 0;
+
+        avatar.addEventListener('click', () => {
+            letterIndex = (letterIndex + 1) % letters.length;
+            avatar.textContent = letters[letterIndex];
+            avatar.style.transform = 'scale(1.15)';
+            setTimeout(() => {
+                avatar.style.transform = 'scale(1)';
+            }, 200);
+        });
+
+        // === Анимация статуса ===
+        const statusText = document.getElementById('status-text');
+        const statuses = [
+            'Открыт к предложениям на позицию IT-поддержки',
+            'Готов к стажировке и обучению',
+            'Рассматриваю вакансии в Бишкеке',
+            'Быстро учусь новому',
+        ];
+        let statusIndex = 0;
+
+        setInterval(() => {
+            statusIndex = (statusIndex + 1) % statuses.length;
+            statusText.style.opacity = '0';
+            statusText.style.transition = 'opacity 0.4s ease';
+            setTimeout(() => {
+                statusText.textContent = statuses[statusIndex];
+                statusText.style.opacity = '1';
+            }, 400);
+        }, 4000);
+
+        // === Параллакс-эффект для частиц при движении мыши ===
+        document.addEventListener('mousemove', (e) => {
+            const x = (e.clientX / window.innerWidth - 0.5) * 20;
+            const y = (e.clientY / window.innerHeight - 0.5) * 20;
+            particlesContainer.style.transform = `translate(${x}px, ${y}px)`;
+        });
+
+        console.log('%c👋 Привет! Сайт Алинура готов. Если ты работодатель — добро пожаловать!',
+            'color: #4da6ff; font-size: 16px;');
+        console.log('%cagress258@gmail.com', 'color: #999;');
+    </script>
+</body>
+</html>
